@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SwasthHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>Swasth<span>Hub</span></h1>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Book Appointment</a></li>
+                <li><a href="registration.html" class="active"><i class="fas fa-user-plus"></i> Register</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-user-md"></i> Dashboard</a></li>
+                <li><a href="#" class="btn-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <section class="registration-section">
+        <div class="container">
+            <div class="registration-header">
+                <h1>Join <span>SwasthHub</span> Today</h1>
+                <p>Register as a patient or doctor to access our healthcare platform</p>
+            </div>
+            
+            <div class="registration-tabs">
+                <button class="tab-btn active" data-tab="patient">Patient Registration</button>
+                <button class="tab-btn" data-tab="doctor">Doctor Registration</button>
+            </div>
+            
+            <!-- Patient Registration Form -->
+            <form class="registration-form active" id="patientForm">
+                <h2><i class="fas fa-user"></i> Patient Details</h2>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pName"><i class="fas fa-user"></i> Full Name *</label>
+                        <input type="text" id="pName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pEmail"><i class="fas fa-envelope"></i> Email Address *</label>
+                        <input type="email" id="pEmail" placeholder="example@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pPhone"><i class="fas fa-phone"></i> Phone Number *</label>
+                        <input type="tel" id="pPhone" placeholder="+91 98765 43210" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pDob"><i class="fas fa-birthday-cake"></i> Date of Birth *</label>
+                        <input type="date" id="pDob" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pGender"><i class="fas fa-venus-mars"></i> Gender *</label>
+                        <select id="pGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pBlood"><i class="fas fa-tint"></i> Blood Group</label>
+                        <select id="pBlood">
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="pAddress"><i class="fas fa-map-marker-alt"></i> Address *</label>
+                    <textarea id="pAddress" rows="3" placeholder="Enter your complete address" required></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="pMedicalHistory"><i class="fas fa-file-medical"></i> Medical History (Optional)</label>
+                    <textarea id="pMedicalHistory" rows="3" placeholder="Any existing medical conditions, allergies, or ongoing treatments"></textarea>
+                </div>
+                
+                <h3><i class="fas fa-lock"></i> Account Security</h3>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pPassword"><i class="fas fa-key"></i> Password *</label>
+                        <input type="password" id="pPassword" placeholder="Create a strong password" required>
+                        <div class="password-strength">
+                            <span class="strength-bar"></span>
+                            <span class="strength-bar"></span>
+                            <span class="strength-bar"></span>
+                            <span class="strength-text">Password strength</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pConfirmPassword"><i class="fas fa-key"></i> Confirm Password *</label>
+                        <input type="password" id="pConfirmPassword" placeholder="Re-enter your password" required>
+                    </div>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="pTerms" required>
+                    <label for="pTerms">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a> of SwasthHub *</label>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-register">
+                    <i class="fas fa-user-plus"></i> Register as Patient
+                </button>
+                
+                <p class="login-link">Already have an account? <a href="#" class="show-login">Login here</a></p>
+            </form>
+            
+            <!-- Doctor Registration Form -->
+            <form class="registration-form" id="doctorForm">
+                <h2><i class="fas fa-user-md"></i> Doctor Registration</h2>
+                <p class="form-note">Please fill in your professional details accurately. All information will be verified.</p>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="dName"><i class="fas fa-user-md"></i> Full Name *</label>
+                        <input type="text" id="dName" placeholder="Dr. Full Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dEmail"><i class="fas fa-envelope"></i> Professional Email *</label>
+                        <input type="email" id="dEmail" placeholder="doctor@hospital.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dPhone"><i class="fas fa-phone"></i> Contact Number *</label>
+                        <input type="tel" id="dPhone" placeholder="+91 98765 43210" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dSpecialization"><i class="fas fa-stethoscope"></i> Specialization *</label>
+                        <select id="dSpecialization" required>
+                            <option value="">Select Specialization</option>
+                            <option value="cardiologist">Cardiologist</option>
+                            <option value="dentist">Dentist</option>
+                            <option value="dermatologist">Dermatologist</option>
+                            <option value="general">General Physician</option>
+                            <option value="gynecologist">Gynecologist</option>
+                            <option value="neurologist">Neurologist</option>
+                            <option value="orthopedic">Orthopedic</option>
+                            <option value="pediatrician">Pediatrician</option>
+                            <option value="psychiatrist">Psychiatrist</option>
+                            <option value="surgeon">Surgeon</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dExperience"><i class="fas fa-briefcase"></i> Years of Experience *</label>
+                        <select id="dExperience" required>
+                            <option value="">Select Experience</option>
+                            <option value="0-2">0-2 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="6-10">6-10 years</option>
+                            <option value="10+">10+ years</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dQualification"><i class="fas fa-graduation-cap"></i> Highest Qualification *</label>
+                        <input type="text" id="dQualification" placeholder="MBBS, MD, MS, etc." required>
+                    </div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="dLicense"><i class="fas fa-id-card"></i> Medical License Number *</label>
+                        <input type="text" id="dLicense" placeholder="State Medical Council License" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dHospital"><i class="fas fa-hospital"></i> Hospital/Clinic Name</label>
+                        <input type="text" id="dHospital" placeholder="Associated hospital name">
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="dAddress"><i class="fas fa-map-marker-alt"></i> Clinic Address *</label>
+                    <textarea id="dAddress" rows="3" placeholder="Full address of your clinic/hospital" required></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label><i class="fas fa-clock"></i> Consultation Hours *</label>
+                    <div class="timing-grid">
+                        <div class="timing-item">
+                            <label>Monday</label>
+                            <input type="time" class="start-time"> to <input type="time" class="end-time">
+                        </div>
+                        <div class="timing-item">
+                            <label>Tuesday</label>
+                            <input type="time" class="start-time"> to <input type="time" class="end-time">
+                        </div>
+                        <div class="timing-item">
+                            <label>Wednesday</label>
+                            <input type="time" class="start-time"> to <input type="time" class="end-time">
+                        </div>
+                        <div class="timing-item">
+                            <label>Thursday</label>
+                            <input type="time" class="start-time"> to <input type="time" class="end-time">
+                        </div>
+                        <div class="timing-item">
+                            <label>Friday</label>
+                            <input type="time" class="start-time"> to <input type="time" class="end-time">
+                        </div>
+                        <div class="timing-item">
+                            <label>Saturday</label>
+                            <input type="time" class="start-time"> to <input type="time" class="end-time">
+                        </div>
+                        <div class="timing-item">
+                            <label>Sunday</label>
+                            <input type="time" class="start-time"> to <input type="time" class="end-time">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="dConsultationFee"><i class="fas fa-rupee-sign"></i> Consultation Fee (INR) *</label>
+                    <input type="number" id="dConsultationFee" placeholder="500" min="0" required>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label><i class="fas fa-video"></i> Available for Video Consultation?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="videoConsult" value="yes" checked> Yes
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="videoConsult" value="no"> No
+                        </label>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-lock"></i> Account Security</h3>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="dPassword"><i class="fas fa-key"></i> Password *</label>
+                        <input type="password" id="dPassword" placeholder="Create a strong password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dConfirmPassword"><i class="fas fa-key"></i> Confirm Password *</label>
+                        <input type="password" id="dConfirmPassword" placeholder="Re-enter your password" required>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="dDocuments"><i class="fas fa-file-upload"></i> Upload Documents (Max 5MB each)</label>
+                    <div class="upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop your documents here or <span>browse</span></p>
+                        <p class="upload-note">Upload Medical License, Degree Certificates, ID Proof</p>
+                        <input type="file" id="dDocuments" multiple accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="dTerms" required>
+                    <label for="dTerms">I certify that all information provided is accurate and I agree to abide by SwasthHub's <a href="#">Doctor Code of Conduct</a> *</label>
+                </div>
+                
+                <div class="form-note warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Your registration will be verified within 24-48 hours. You'll receive an email upon approval.</p>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-register">
+                    <i class="fas fa-user-md"></i> Register as Doctor
+                </button>
+                
+                <p class="login-link">Already have an account? <a href="#" class="show-login">Login here</a></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <h2>Swasth<span>Hub</span></h2>
+                    </div>
+                    <p>Your digital health companion for instant doctor consultations, emergency care, and AI-powered health management.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="booking.html">Book Appointment</a></li>
+                        <li><a href="registration.html">Doctor Registration</a></li>
+                        <li><a href="dashboard.html">Doctor Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> +91 8709886361</li>
+                        <li><i class="fas fa-envelope"></i> support:-@swasthhub.in</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 SwasthHub. All rights reserved. | Mini Project - CSE Final Year</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

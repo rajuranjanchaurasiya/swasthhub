@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - SwasthHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>Swasth<span>Hub</span></h1>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="booking.html" class="active"><i class="fas fa-calendar-check"></i> Book Appointment</a></li>
+                <li><a href="registration.html"><i class="fas fa-user-plus"></i> Register</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-user-md"></i> Dashboard</a></li>
+                <li><a href="#" class="btn-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-header">
+                <h1>Book Your <span>Appointment</span></h1>
+                <p>Find and book appointments with verified doctors. Choose between clinic visit or video consultation.</p>
+            </div>
+            
+            <!-- Emergency Banner -->
+            <div class="emergency-banner">
+                <div class="emergency-content">
+                    <i class="fas fa-ambulance"></i>
+                    <div>
+                        <h3>Emergency Medical Assistance</h3>
+                        <p>Need immediate help? Our emergency module connects you to the nearest available doctor within 5 minutes.</p>
+                    </div>
+                </div>
+                <a href="#" class="btn-emergency">
+                    <i class="fas fa-phone-alt"></i> Emergency Booking
+                </a>
+            </div>
+            
+            <div class="booking-container">
+                <!-- Left Panel: Search & Filters -->
+                <div class="booking-sidebar">
+                    <div class="search-box">
+                        <h3><i class="fas fa-search"></i> Find Doctors</h3>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-stethoscope"></i> Specialization</label>
+                            <select id="specialization">
+                                <option value="">Any Specialization</option>
+                                <option value="cardiologist">Cardiologist</option>
+                                <option value="dentist">Dentist</option>
+                                <option value="dermatologist">Dermatologist</option>
+                                <option value="general">General Physician</option>
+                                <option value="gynecologist">Gynecologist</option>
+                                <option value="pediatrician">Pediatrician</option>
+                                <option value="orthopedic">Orthopedic</option>
+                                <option value="psychiatrist">Psychiatrist</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                            <input type="text" id="location" placeholder="City or Area">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Date</label>
+                            <input type="date" id="appointmentDate">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Time Preference</label>
+                            <select id="timePreference">
+                                <option value="">Any Time</option>
+                                <option value="morning">Morning (8AM - 12PM)</option>
+                                <option value="afternoon">Afternoon (12PM - 4PM)</option>
+                                <option value="evening">Evening (4PM - 8PM)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-rupee-sign"></i> Consultation Fee</label>
+                            <div class="price-range">
+                                <input type="range" id="feeRange" min="0" max="2000" value="1000">
+                                <div class="range-labels">
+                                    <span>₹0</span>
+                                    <span id="currentFee">₹1000</span>
+                                    <span>₹2000+</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-video"></i> Consultation Type</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="consultType" value="any" checked> Any
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="consultType" value="clinic"> Clinic Visit
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="consultType" value="video"> Video Call
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary btn-search">
+                            <i class="fas fa-search"></i> Search Doctors
+                        </button>
+                    </div>
+                    
+                    <!-- AI Symptom Checker -->
+                    <div class="ai-symptom-checker">
+                        <h3><i class="fas fa-brain"></i> AI Symptom Checker</h3>
+                        <p>Not sure which doctor to consult? Describe your symptoms:</p>
+                        <textarea placeholder="Example: fever for 3 days, headache, body pain..." rows="4"></textarea>
+                        <button class="btn-secondary">
+                            <i class="fas fa-robot"></i> Analyze Symptoms
+                        </button>
+                        <p class="ai-note">AI suggestions are for reference only. Always consult a doctor.</p>
+                    </div>
+                </div>
+                
+                <!-- Right Panel: Doctor List & Booking -->
+                <div class="booking-main">
+                    <div class="booking-tabs">
+                        <button class="booking-tab active" data-tab="available">Available Now <span class="badge">12</span></button>
+                        <button class="booking-tab" data-tab="all">All Doctors <span class="badge">45</span></button>
+                        <button class="booking-tab" data-tab="emergency">Emergency <span class="badge emergency">3</span></button>
+                    </div>
+                    
+                    <!-- Available Doctors List -->
+                    <div class="doctors-list active" id="availableDoctors">
+                        <div class="doctor-card">
+                            <div class="doctor-status online">
+                                <i class="fas fa-circle"></i> Online Now
+                            </div>
+                            <div class="doctor-info">
+                                <div class="doctor-avatar">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div class="doctor-details">
+                                    <h3>Dr. Priya Sharma</h3>
+                                    <p class="specialization">General Physician</p>
+                                    <div class="doctor-meta">
+                                        <span class="rating">
+                                            <i class="fas fa-star"></i> 4.8 (120 reviews)
+                                        </span>
+                                        <span class="experience">
+                                            <i class="fas fa-briefcase"></i> 8 years
+                                        </span>
+                                        <span class="location">
+                                            <i class="fas fa-map-marker-alt"></i> Delhi
+                                        </span>
+                                    </div>
+                                    <p class="availability">Available slots today: 10:30 AM, 2:00 PM, 4:30 PM</p>
+                                </div>
+                            </div>
+                            <div class="doctor-actions">
+                                <div class="consultation-fee">
+                                    <span class="fee">₹500</span>
+                                    <span class="fee-type">Video Consult</span>
+                                </div>
+                                <button class="btn-primary btn-book">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </button>
+                                <button class="btn-secondary">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="doctor-card">
+                            <div class="doctor-status online">
+                                <i class="fas fa-circle"></i> Online Now
+                            </div>
+                            <div class="doctor-info">
+                                <div class="doctor-avatar">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div class="doctor-details">
+                                    <h3>Dr. Rajesh Kumar</h3>
+                                    <p class="specialization">Cardiologist</p>
+                                    <div class="doctor-meta">
+                                        <span class="rating">
+                                            <i class="fas fa-star"></i> 4.9 (89 reviews)
+                                        </span>
+                                        <span class="experience">
+                                            <i class="fas fa-briefcase"></i> 12 years
+                                        </span>
+                                        <span class="location">
+                                            <i class="fas fa-map-marker-alt"></i> Gurgaon
+                                        </span>
+                                    </div>
+                                    <p class="availability">Next available: 11:00 AM (Video only)</p>
+                                </div>
+                            </div>
+                            <div class="doctor-actions">
+                                <div class="consultation-fee">
+                                    <span class="fee">₹1200</span>
+                                    <span class="fee-type">Clinic Visit</span>
+                                </div>
+                                <button class="btn-primary btn-book">
+                                    <i class="fas fa-calendar-check"></i> Book Now
+                                </button>
+                                <button class="btn-secondary">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="doctor-card">
+                            <div class="doctor-status available-soon">
+                                <i class="fas fa-clock"></i> Available in 15 min
+                            </div>
+                            <div class="doctor-info">
+                                <div class="doctor-avatar">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div class="doctor-details">
+                                    <h3>Dr. Anjali Mehta</h3>
+                                    <p class="specialization">Pediatrician</p>
+                                    <div class="doctor-meta">
+                                        <span class="rating">
+                                            <i class="fas fa-star"></i> 4.7 (210 reviews)
+                                        </span>
+                                        <span class="experience">
+                                            <i class="fas fa-briefcase"></i> 10 years
+                                        </span>
+                                        <span class="location">
+                                            <i class="fas fa-map-marker-alt"></i> Noida
+                                        </span>
+                                    </div>
+                                    <p class="availability">Currently in consultation</p>
+                                </div>
+                            </div>
+                            <div class="doctor-actions">
+                                <div class="consultation-fee">
+                                    <span class="fee">₹700</span>
+                                    <span class="fee-type">Video/Clinic</span>
+                                </div>
+                                <button class="btn-primary btn-book" disabled>
+                                    <i class="fas fa-clock"></i> Waitlist
+                                </button>
+                                <button class="btn-secondary">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Booking Modal (Hidden by default) -->
+                    <div class="booking-modal" id="bookingModal">
+                        <div class="modal-content">
+                            <span class="close-modal">&times;</span>
+                            <h2>Confirm Appointment</h2>
+                            
+                            <div class="appointment-summary">
+                                <div class="summary-item">
+                                    <h4>Doctor</h4>
+                                    <p>Dr. Priya Sharma (General Physician)</p>
+                                </div>
+                                <div class="summary-item">
+                                    <h4>Consultation Type</h4>
+                                    <p>Video Consultation</p>
+                                </div>
+                                <div class="summary-item">
+                                    <h4>Date & Time</h4>
+                                    <p>Today, 2:00 PM - 2:30 PM</p>
+                                </div>
+                                <div class="summary-item">
+                                    <h4>Fee</h4>
+                                    <p class="fee">₹500</p>
+                                </div>
+                            </div>
+                            
+                            <form class="appointment-form">
+                                <div class="form-group">
+                                    <label for="patientName">Patient Name *</label>
+                                    <input type="text" id="patientName" placeholder="Enter patient name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="patientAge">Age *</label>
+                                    <input type="number" id="patientAge" min="0" max="120" placeholder="Age" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="symptoms">Symptoms/Reason for Visit *</label>
+                                    <textarea id="symptoms" rows="3" placeholder="Describe your symptoms" required></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Preferred Communication</label>
+                                    <div class="radio-group">
+                                        <label class="radio-label">
+                                            <input type="radio" name="communication" value="whatsapp" checked> WhatsApp
+                                        </label>
+                                        <label class="radio-label">
+                                            <input type="radio" name="communication" value="sms"> SMS
+                                        </label>
+                                        <label class="radio-label">
+                                            <input type="radio" name="communication" value="email"> Email
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group checkbox-group">
+                                    <input type="checkbox" id="terms" required>
+                                    <label for="terms">I agree to the consultation terms and cancellation policy</label>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" class="btn-secondary cancel-btn">Cancel</button>
+                                    <button type="submit" class="btn-primary confirm-btn">
+                                        <i class="fas fa-calendar-check"></i> Confirm Booking (₹500)
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <h2>Swasth<span>Hub</span></h2>
+                    </div>
+                    <p>Your digital health companion for instant doctor consultations, emergency care, and AI-powered health management.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="booking.html">Book Appointment</a></li>
+                        <li><a href="registration.html">Doctor Registration</a></li>
+                        <li><a href="dashboard.html">Doctor Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> +91 8709886361</li>
+                        <li><i class="fas fa-envelope"></i> support@swasthhub.in</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SwasthHub. All rights reserved. | Mini Project - CSE Final Year</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

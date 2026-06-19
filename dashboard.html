@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - SwasthHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar Navigation -->
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>Swasth<span>Hub</span></h2>
+                </div>
+                <div class="doctor-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr.Raghuvansh Narayan</h3>
+                        <p>General Physician</p>
+                        <span class="status online">
+                            <i class="fas fa-circle"></i> Online
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#" class="active">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Appointments</span>
+                            <span class="badge">8</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-users"></i>
+                            <span>Patients</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-video"></i>
+                            <span>Video Consult</span>
+                            <span class="badge live">Live</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-prescription"></i>
+                            <span>Prescriptions</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-wallet"></i>
+                            <span>Earnings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn-home">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+                <a href="#" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search patients, appointments...">
+                </div>
+                
+                <div class="top-bar-actions">
+                    <div class="notification">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="availability-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span>Available for Consult</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="dashboard-header">
+                    <h1>Doctor Dashboard</h1>
+                    <p>Welcome back, Dr. Priya Sharma. You have 8 appointments today.</p>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>24</h3>
+                            <p>Today's Appointments</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,248 0</h3>
+                            <p>Total Patients</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>15 min</h3>
+                                <p>Avg. Wait Time</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card">
+                            <div class="stat-icon danger">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>₹500</h3>
+                                <p>Avg charge of doctor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Today's Schedule -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-calendar-day"></i> Today's Schedule</h2>
+                        <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="schedule-container">
+                        <div class="time-slots">
+                            <div class="time-slot">
+                                <span class="time">9:00 AM</span>
+                                <div class="appointment booked">
+                                    <div class="appointment-header">
+                                        <h4>Rahul Verma</h4>
+                                        <span class="appointment-type video">
+                                            <i class="fas fa-video"></i> Video
+                                        </span>
+                                    </div>
+                                    <p>Follow-up for fever</p>
+                                    <div class="appointment-actions">
+                                        <button class="btn-small btn-primary">
+                                            <i class="fas fa-play"></i> Start
+                                        </button>
+                                        <button class="btn-small btn-secondary">
+                                            <i class="fas fa-info"></i> Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="time-slot">
+                                <span class="time">10:30 AM</span>
+                                <div class="appointment booked">
+                                    <div class="appointment-header">
+                                        <h4>Anita Desai</h4>
+                                        <span class="appointment-type clinic">
+                                            <i class="fas fa-clinic-medical"></i> Clinic
+                                        </span>
+                                    </div>
+                                    <p>New patient consultation</p>
+                                    <div class="appointment-actions">
+                                        <button class="btn-small btn-primary">
+                                            <i class="fas fa-check"></i> Confirm
+                                        </button>
+                                        <button class="btn-small btn-secondary">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="time-slot">
+                                <span class="time">11:45 AM</span>
+                                <div class="appointment available">
+                                    <p>Slot Available</p>
+                                    <button class="btn-small btn-secondary">
+                                        <i class="fas fa-plus"></i> Open for Emergency
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="time-slot">
+                                <span class="time">2:00 PM</span>
+                                <div class="appointment booked emergency">
+                                    <div class="appointment-header">
+                                        <h4>Emergency Case</h4>
+                                        <span class="appointment-type emergency">
+                                            <i class="fas fa-ambulance"></i> Emergency
+                                        </span>
+                                    </div>
+                                    <p>High fever with breathing difficulty</p>
+                                    <div class="appointment-actions">
+                                        <button class="btn-small btn-emergency">
+                                            <i class="fas fa-phone-alt"></i> Priority Call
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Upcoming Appointments & Recent Patients -->
+                <div class="dashboard-grid">
+                    <!-- Upcoming Appointments -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-alt"></i> Upcoming Appointments</h3>
+                            <a href="#">See all</a>
+                        </div>
+                        
+                        <div class="appointments-list">
+                            <div class="appointment-item">
+                                <div class="patient-info">
+                                    <div class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Sanjay tiwari</h4>
+                                        <p>Tomorrow, 10:00 AM</p>
+                                    </div>
+                                </div>
+                                <div class="appointment-status confirmed">
+                                    Confirmed
+                                </div>
+                            </div>
+                            
+                            <div class="appointment-item">
+                                <div class="patient-info">
+                                    <div class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Meera jha</h4>
+                                        <p>Tomorrow, 11:30 AM</p>
+                                    </div>
+                                </div>
+                                <div class="appointment-status pending">
+                                    Pending
+                                </div>
+                            </div>
+                            
+                            <div class="appointment-item">
+                                <div class="patient-info">
+                                    <div class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Amit Kumar</h4>
+                                        <p>Tomorrow, 3:00 PM</p>
+                                    </div>
+                                </div>
+                                <div class="appointment-status confirmed">
+                                    Confirmed
+                                </div>
+                            </div>
+                            
+                            <div class="appointment-item">
+                                <div class="patient-info">
+                                    <div class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4>urmila srivastav</h4>
+                                        
+                                        <p>Day after, 9:30 AM</p>
+                                    </div>
+                                </div>
+                                <div class="appointment-status pending">
+                                    Pending
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Patients -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Recent Patients</h3>
+                            <a href="#">See all</a>
+                        </div>
+                        
+                        <div class="patients-list">
+                            <div class="patient-item">
+                                <div class="patient-info">
+                                    <div class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4>anand kumar</h4>
+                                        <p>45 years old • Diabetes</p>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn-small">
+                                    <i class="fas fa-file-medical"></i> Records
+                                </a>
+                            </div>
+                            
+                            <div class="patient-item">
+                                <div class="patient-info">
+                                    <div class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4>priya gupta</h4>
+                                        <p>32 years old • Pregnancy</p>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn-small">
+                                    <i class="fas fa-file-medical"></i> Records
+                                </a>
+                            </div>
+                            
+                            <div class="patient-item">
+                                <div class="patient-info">
+                                    <div class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Vijay Singh</h4>
+                                        <p>28 years old • Injury</p>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn-small">
+                                    <i class="fas fa-file-medical"></i> Records
+                                </a>
+                            </div>
+                            
+                            <div class="patient-item">
+                                <div class="patient-info">
+                                    <div class="patient-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Priya shukla</h4>
+                                        <p>50 years old • Hypertension</p>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn-small">
+                                    <i class="fas fa-file-medical"></i> Records
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="dashboard-section">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    
+                    <div class="quick-actions">
+                        <a href="#" class="action-card">
+                            <div class="action-icon primary">
+                                <i class="fas fa-prescription"></i>
+                            </div>
+                            <h4>Write Prescription</h4>
+                            <p>Create new digital prescription</p>
+                        </a>
+                        
+                        <a href="#" class="action-card">
+                            <div class="action-icon success">
+                                <i class="fas fa-calendar-plus"></i>
+                            </div>
+                            <h4>Add Slot</h4>
+                            <p>Open new appointment slots</p>
+                        </a>
+                        
+                        <a href="#" class="action-card">
+                            <div class="action-icon warning">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h4>Start Video Call</h4>
+                            <p>Begin consultation now</p>
+                        </a>
+                        
+                        <a href="#" class="action-card">
+                            <div class="action-icon danger">
+                                <i class="fas fa-ambulance"></i>
+                            </div>
+                            <h4>Emergency Mode</h4>
+                            <p>Accept emergency cases</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Symptom Checker - SwasthHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f4f8;
+      --surface: #ffffff;
+      --surface2: #e8f0fe;
+      --primary: #1a56db;
+      --primary-dark: #1040b0;
+      --accent: #0ea5e9;
+      --green: #10b981;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(26,86,219,0.10);
+      --shadow-lg: 0 8px 40px rgba(26,86,219,0.16);
+    }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    .navbar {
+      background: var(--surface);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      position: sticky; top: 0; z-index: 100;
+      padding: 0 2rem;
+    }
+    .navbar .container {
+      max-width: 1200px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo i { color: var(--primary); font-size: 1.5rem; }
+    .logo h1 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--text); }
+    .logo h1 span { color: var(--primary); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .btn-login { background: var(--primary); color: #fff !important; padding: 8px 18px; border-radius: 8px; }
+    .btn-login:hover { background: var(--primary-dark); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a56db 0%, #0ea5e9 100%);
+      color: white;
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: 2.8rem; margin-bottom: 1rem; position: relative; }
+    .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: auto; position: relative; }
+    .hero .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 16px; border-radius: 50px; font-size: 0.85rem;
+      margin-bottom: 1.2rem; backdrop-filter: blur(8px);
+    }
+    .hero .badge i { color: #fbbf24; }
+
+    /* MAIN LAYOUT */
+    .main-container {
+      max-width: 900px; margin: -2rem auto 3rem;
+      padding: 0 1.5rem;
+      position: relative; z-index: 10;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--bg);
+    }
+    .card-header .icon-box {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--surface2); display: flex; align-items: center; justify-content: center;
+    }
+    .card-header .icon-box i { color: var(--primary); font-size: 1.2rem; }
+    .card-header h2 { font-size: 1.2rem; font-weight: 600; }
+    .card-header p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* FORM ELEMENTS */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .form-group label i { color: var(--primary); }
+    .form-group input, .form-group select, .form-group textarea {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .full-width { grid-column: 1 / -1; }
+
+    /* SYMPTOM TAGS */
+    .symptom-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+    .symptom-tag {
+      padding: 6px 14px; border-radius: 50px;
+      border: 1.5px solid var(--border);
+      font-size: 0.8rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+      background: var(--surface);
+      color: var(--text-muted);
+      display: flex; align-items: center; gap: 6px;
+      user-select: none;
+    }
+    .symptom-tag.selected {
+      background: var(--surface2); border-color: var(--primary);
+      color: var(--primary);
+    }
+    .symptom-tag i { font-size: 0.75rem; }
+
+    .tags-label { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.6rem; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .tags-label i { color: var(--primary); }
+
+    /* SEVERITY SLIDER */
+    .severity-group { margin-bottom: 1rem; }
+    .severity-track { display: flex; gap: 8px; margin-top: 8px; }
+    .severity-btn {
+      flex: 1; padding: 8px; border-radius: 8px; border: 1.5px solid var(--border);
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; background: var(--surface); font-family: 'Sora', sans-serif;
+    }
+    .severity-btn.mild { color: var(--green); }
+    .severity-btn.moderate { color: var(--yellow); }
+    .severity-btn.severe { color: var(--red); }
+    .severity-btn.active.mild { background: #d1fae5; border-color: var(--green); }
+    .severity-btn.active.moderate { background: #fef3c7; border-color: var(--yellow); }
+    .severity-btn.active.severe { background: #fee2e2; border-color: var(--red); }
+
+    /* SUBMIT BUTTON */
+    .btn-analyze {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white; border: none; border-radius: 12px;
+      font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: all 0.3s; box-shadow: 0 4px 16px rgba(26,86,219,0.3);
+      margin-top: 1rem;
+    }
+    .btn-analyze:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(26,86,219,0.4); }
+    .btn-analyze:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* LOADING */
+    .loading-card {
+      display: none;
+      text-align: center; padding: 3rem;
+    }
+    .loading-card.active { display: block; }
+    .pulse-ring {
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 4px solid var(--surface2);
+      border-top-color: var(--primary);
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1.5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-dots span {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--primary); margin: 0 3px;
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+    /* RESULTS */
+    .results-card { display: none; }
+    .results-card.active { display: block; }
+
+    .result-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .result-title { font-family: 'DM Serif Display', serif; font-size: 1.5rem; }
+    .urgency-badge {
+      padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 700;
+      white-space: nowrap;
+    }
+    .urgency-low { background: #d1fae5; color: #065f46; }
+    .urgency-medium { background: #fef3c7; color: #92400e; }
+    .urgency-high { background: #fee2e2; color: #991b1b; }
+
+    .result-section { margin-bottom: 1.5rem; }
+    .result-section h3 {
+      font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px;
+    }
+    .result-section h3 i { color: var(--primary); }
+
+    .condition-list { display: flex; flex-direction: column; gap: 10px; }
+    .condition-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 10px; background: var(--bg);
+      border-left: 4px solid var(--primary);
+    }
+    .condition-item.high-prob { border-left-color: var(--primary); }
+    .condition-item.med-prob { border-left-color: var(--yellow); }
+    .condition-item.low-prob { border-left-color: var(--border); }
+    .condition-name { font-weight: 600; font-size: 0.95rem; }
+    .condition-prob { font-size: 0.8rem; color: var(--text-muted); }
+    .prob-bar { height: 6px; border-radius: 3px; background: var(--border); margin-top: 4px; overflow: hidden; }
+    .prob-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+    .advice-list { display: flex; flex-direction: column; gap: 8px; }
+    .advice-item {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 14px; background: var(--bg); border-radius: 10px;
+      font-size: 0.9rem; line-height: 1.5;
+    }
+    .advice-item i { color: var(--primary); margin-top: 3px; flex-shrink: 0; }
+
+    .warning-box {
+      background: #fff8e1; border: 1.5px solid var(--yellow);
+      border-radius: 10px; padding: 14px 16px;
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 0.88rem; line-height: 1.5; color: #78350f;
+    }
+    .warning-box i { color: var(--yellow); margin-top: 2px; flex-shrink: 0; }
+
+    .emergency-box {
+      background: #fff1f2; border: 1.5px solid var(--red);
+      border-radius: 10px; padding: 14px 16px;
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 0.88rem; line-height: 1.5; color: #991b1b;
+    }
+    .emergency-box i { color: var(--red); margin-top: 2px; flex-shrink: 0; }
+
+    .specialist-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .specialist-chip {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px; background: var(--surface2); border-radius: 50px;
+      font-size: 0.85rem; font-weight: 500; color: var(--primary);
+    }
+
+    .actions-row {
+      display: flex; gap: 10px; margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .btn-action {
+      flex: 1; min-width: 140px; padding: 11px 16px;
+      border-radius: 10px; font-family: 'Sora', sans-serif; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none;
+    }
+    .btn-primary-outline {
+      background: white; border: 2px solid var(--primary); color: var(--primary);
+    }
+    .btn-primary-outline:hover { background: var(--surface2); }
+    .btn-primary-solid {
+      background: var(--primary); border: 2px solid var(--primary); color: white;
+    }
+    .btn-primary-solid:hover { background: var(--primary-dark); }
+    .btn-reset {
+      background: var(--bg); border: 2px solid var(--border); color: var(--text-muted);
+    }
+    .btn-reset:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* DISCLAIMER */
+    .disclaimer {
+      text-align: center; font-size: 0.78rem; color: var(--text-muted);
+      margin-top: 1rem; line-height: 1.6;
+    }
+    .disclaimer strong { color: var(--red); }
+
+    /* FOOTER */
+    .footer {
+      background: #0f172a; color: #94a3b8;
+      padding: 2rem; text-align: center; font-size: 0.82rem;
+    }
+
+    /* ERROR */
+    .error-box {
+      background: #fff1f2; border: 1.5px solid var(--red);
+      border-radius: 10px; padding: 14px 16px;
+      font-size: 0.9rem; color: #991b1b; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .error-box i { flex-shrink: 0; margin-top: 2px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .result-header { flex-direction: column; }
+      .actions-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="container">
+    <div class="logo">
+      <i class="fas fa-heartbeat"></i>
+      <a href="index.html" style="text-decoration:none;color:inherit;">
+        <h1>Swasth<span>Hub</span></h1>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="symptom-checker.html" class="active"><i class="fas fa-stethoscope"></i> Symptom Checker</a></li>
+      <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Book Appointment</a></li>
+      <li><a href="registration.html"><i class="fas fa-user-plus"></i> Register</a></li>
+      <li><a href="#" class="btn-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge"><i class="fas fa-robot"></i> Powered by AI · For Guidance Only</div>
+  <h1>AI Symptom Checker</h1>
+  <p>Describe your symptoms and get AI-powered health insights, possible conditions, and recommended next steps.</p>
+</div>
+
+<!-- MAIN -->
+<div class="main-container">
+
+  <!-- INPUT FORM -->
+  <div class="card" id="formCard">
+    <div class="card-header">
+      <div class="icon-box"><i class="fas fa-user-circle"></i></div>
+      <div>
+        <h2>Your Basic Information</h2>
+        <p>Helps us provide more accurate results</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label><i class="fas fa-birthday-cake"></i> Age</label>
+        <input type="number" id="ageInput" placeholder="e.g. 28" min="1" max="120" />
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-venus-mars"></i> Gender</label>
+        <select id="genderInput">
+          <option value="">Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card-header" style="margin-top:1rem;">
+      <div class="icon-box"><i class="fas fa-notes-medical"></i></div>
+      <div>
+        <h2>Your Symptoms</h2>
+        <p>Select common ones and/or describe in detail</p>
+      </div>
+    </div>
+
+    <div class="tags-label"><i class="fas fa-tags"></i> Quick Select Common Symptoms</div>
+    <div class="symptom-tags" id="tagContainer">
+      <div class="symptom-tag" data-symptom="Fever"><i class="fas fa-thermometer-half"></i> Fever</div>
+      <div class="symptom-tag" data-symptom="Headache"><i class="fas fa-head-side-cough"></i> Headache</div>
+      <div class="symptom-tag" data-symptom="Cough"><i class="fas fa-lungs"></i> Cough</div>
+      <div class="symptom-tag" data-symptom="Fatigue"><i class="fas fa-tired"></i> Fatigue</div>
+      <div class="symptom-tag" data-symptom="Sore Throat"><i class="fas fa-head-side-cough-slash"></i> Sore Throat</div>
+      <div class="symptom-tag" data-symptom="Body Pain"><i class="fas fa-bone"></i> Body Pain</div>
+      <div class="symptom-tag" data-symptom="Nausea"><i class="fas fa-dizzy"></i> Nausea</div>
+      <div class="symptom-tag" data-symptom="Vomiting"><i class="fas fa-procedures"></i> Vomiting</div>
+      <div class="symptom-tag" data-symptom="Diarrhoea"><i class="fas fa-toilet"></i> Diarrhoea</div>
+      <div class="symptom-tag" data-symptom="Chest Pain"><i class="fas fa-heartbeat"></i> Chest Pain</div>
+      <div class="symptom-tag" data-symptom="Shortness of Breath"><i class="fas fa-wind"></i> Shortness of Breath</div>
+      <div class="symptom-tag" data-symptom="Dizziness"><i class="fas fa-spinner"></i> Dizziness</div>
+      <div class="symptom-tag" data-symptom="Runny Nose"><i class="fas fa-allergies"></i> Runny Nose</div>
+      <div class="symptom-tag" data-symptom="Skin Rash"><i class="fas fa-band-aid"></i> Skin Rash</div>
+      <div class="symptom-tag" data-symptom="Loss of Appetite"><i class="fas fa-utensils"></i> Loss of Appetite</div>
+      <div class="symptom-tag" data-symptom="Joint Pain"><i class="fas fa-walking"></i> Joint Pain</div>
+      <div class="symptom-tag" data-symptom="Stomach Ache"><i class="fas fa-stomach"></i> Stomach Ache</div>
+      <div class="symptom-tag" data-symptom="Swollen Lymph Nodes"><i class="fas fa-project-diagram"></i> Swollen Nodes</div>
+    </div>
+
+    <div class="form-group" style="margin-top:1rem;">
+      <label><i class="fas fa-pen"></i> Describe your symptoms in detail <span style="color:var(--red)">*</span></label>
+      <textarea id="symptomsText" placeholder="e.g. I have had a high fever since yesterday, along with body ache, and I feel very tired. I also have a mild headache..."></textarea>
+    </div>
+
+    <div class="severity-group">
+      <div class="tags-label" style="margin-bottom:0.4rem;"><i class="fas fa-chart-bar"></i> Overall Severity</div>
+      <div class="severity-track">
+        <button class="severity-btn mild" onclick="setSeverity('mild',this)">😊 Mild</button>
+        <button class="severity-btn moderate" onclick="setSeverity('moderate',this)">😐 Moderate</button>
+        <button class="severity-btn severe" onclick="setSeverity('severe',this)">😰 Severe</button>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label><i class="fas fa-clock"></i> Duration</label>
+        <select id="durationInput">
+          <option value="">How long have you had this?</option>
+          <option value="Less than 24 hours">Less than 24 hours</option>
+          <option value="1-3 days">1–3 days</option>
+          <option value="4-7 days">4–7 days</option>
+          <option value="1-2 weeks">1–2 weeks</option>
+          <option value="More than 2 weeks">More than 2 weeks</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-file-medical"></i> Existing Conditions (optional)</label>
+        <input type="text" id="existingConditions" placeholder="e.g. Diabetes, Hypertension" />
+      </div>
+    </div>
+
+    <div id="errorBox" class="error-box" style="display:none; margin-top:1rem;">
+      <i class="fas fa-exclamation-circle"></i>
+      <span id="errorMsg">Please describe your symptoms to continue.</span>
+    </div>
+
+    <button class="btn-analyze" id="analyzeBtn" onclick="analyzeSymptoms()">
+      <i class="fas fa-search-plus"></i> Analyze My Symptoms
+    </button>
+
+    <p class="disclaimer" style="margin-top:1rem;">
+      <strong>⚠️ Medical Disclaimer:</strong> This tool is for informational purposes only and is <strong>NOT a substitute for professional medical advice</strong>. Always consult a qualified doctor.
+    </p>
+  </div>
+
+  <!-- LOADING -->
+  <div class="card loading-card" id="loadingCard">
+    <div class="pulse-ring"></div>
+    <h2 style="font-size:1.2rem;margin-bottom:0.5rem;">Analyzing your symptoms…</h2>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.2rem;">Our AI is carefully reviewing your health information</p>
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="card results-card" id="resultsCard">
+    <div class="result-header">
+      <div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.08em;">Analysis Complete</p>
+        <div class="result-title" id="resultTitle">Symptom Analysis Report</div>
+      </div>
+      <span class="urgency-badge" id="urgencyBadge">Moderate</span>
+    </div>
+
+    <div class="result-section" id="overviewSection">
+      <h3><i class="fas fa-info-circle"></i> Overview</h3>
+      <div id="overviewText" style="font-size:0.92rem;line-height:1.7;color:var(--text);"></div>
+    </div>
+
+    <div class="result-section" id="conditionsSection">
+      <h3><i class="fas fa-stethoscope"></i> Possible Conditions</h3>
+      <div class="condition-list" id="conditionList"></div>
+    </div>
+
+    <div class="result-section" id="adviceSection">
+      <h3><i class="fas fa-clipboard-list"></i> Recommended Actions</h3>
+      <div class="advice-list" id="adviceList"></div>
+    </div>
+
+    <div class="result-section" id="specialistSection">
+      <h3><i class="fas fa-user-md"></i> Recommended Specialists</h3>
+      <div class="specialist-chips" id="specialistList"></div>
+    </div>
+
+    <div class="result-section" id="emergencySection" style="display:none;">
+      <div class="emergency-box">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div id="emergencyText"></div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <i class="fas fa-info-circle"></i>
+      <div>This AI analysis is <strong>not a medical diagnosis</strong>. The information is for guidance only. Please consult a registered doctor, especially if symptoms are severe or worsening.</div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn-action btn-reset" onclick="resetForm()">
+        <i class="fas fa-redo"></i> Check Again
+      </button>
+      <a class="btn-action btn-primary-outline" href="booking.html">
+        <i class="fas fa-calendar-check"></i> Book Appointment
+      </a>
+      <button class="btn-action btn-primary-solid" onclick="window.print()">
+        <i class="fas fa-print"></i> Save / Print
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2024 SwasthHub · AI Symptom Checker · For educational purposes only · Always consult a licensed medical professional</p>
+</footer>
+
+<script>
+  let selectedSeverity = '';
+  let selectedTags = [];
+
+  // Tag toggle
+  document.querySelectorAll('.symptom-tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      tag.classList.toggle('selected');
+      const sym = tag.dataset.symptom;
+      if (tag.classList.contains('selected')) {
+        if (!selectedTags.includes(sym)) selectedTags.push(sym);
+      } else {
+        selectedTags = selectedTags.filter(s => s !== sym);
+      }
+    });
+  });
+
+  function setSeverity(level, btn) {
+    document.querySelectorAll('.severity-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSeverity = level;
+  }
+
+  function showError(msg) {
+    const box = document.getElementById('errorBox');
+    document.getElementById('errorMsg').textContent = msg;
+    box.style.display = 'flex';
+  }
+  function hideError() { document.getElementById('errorBox').style.display = 'none'; }
+
+  async function analyzeSymptoms() {
+    hideError();
+    const age = document.getElementById('ageInput').value.trim();
+    const gender = document.getElementById('genderInput').value;
+    const symptomsText = document.getElementById('symptomsText').value.trim();
+    const duration = document.getElementById('durationInput').value;
+    const existing = document.getElementById('existingConditions').value.trim();
+
+    if (!symptomsText && selectedTags.length === 0) {
+      showError('Please describe your symptoms or select at least one from the list.');
+      return;
+    }
+
+    // Build combined symptom description
+    let symptomSummary = '';
+    if (selectedTags.length > 0) symptomSummary += `Selected symptoms: ${selectedTags.join(', ')}. `;
+    if (symptomsText) symptomSummary += symptomsText;
+
+    const prompt = `You are a helpful medical information assistant for SwasthHub, an Indian healthcare platform. Analyze the following patient symptoms and provide a structured health assessment.
+
+Patient Information:
+- Age: ${age || 'Not provided'}
+- Gender: ${gender || 'Not provided'}
+- Symptoms: ${symptomSummary}
+- Duration: ${duration || 'Not provided'}
+- Severity: ${selectedSeverity || 'Not specified'}
+- Existing Medical Conditions: ${existing || 'None mentioned'}
+
+Respond ONLY with a valid JSON object (no markdown, no extra text) in this exact format:
+{
+  "urgency": "low" | "medium" | "high",
+  "overview": "A 2-3 sentence plain language summary of the patient's situation",
+  "conditions": [
+    { "name": "Condition name", "probability": "High/Medium/Low", "description": "Brief 1-sentence description" },
+    { "name": "Condition name", "probability": "High/Medium/Low", "description": "Brief 1-sentence description" },
+    { "name": "Condition name", "probability": "High/Medium/Low", "description": "Brief 1-sentence description" }
+  ],
+  "advice": [
+    "Actionable advice point 1",
+    "Actionable advice point 2",
+    "Actionable advice point 3",
+    "Actionable advice point 4"
+  ],
+  "specialists": ["Specialist type 1", "Specialist type 2"],
+  "emergency": "" 
+}
+
+Notes:
+- If urgency is high, fill "emergency" with a warning message to seek immediate care.
+- Keep language simple and suitable for Indian patients.
+- Do not diagnose definitively. Use language like "may indicate", "could be", "possible".
+- Provide 3 possible conditions, ordered by most to least likely.
+- Advice should be practical and actionable.`;
+
+    // Show loading
+    document.getElementById('formCard').style.display = 'none';
+    document.getElementById('loadingCard').classList.add('active');
+    document.getElementById('resultsCard').classList.remove('active');
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      const data = await response.json();
+      const rawText = data.content.map(b => b.text || '').join('').trim();
+
+      // Strip markdown fences if present
+      const jsonText = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/,'').trim();
+      const result = JSON.parse(jsonText);
+
+      renderResults(result);
+    } catch (err) {
+      document.getElementById('loadingCard').classList.remove('active');
+      document.getElementById('formCard').style.display = 'block';
+      showError('Something went wrong while analyzing. Please try again in a moment.');
+      console.error(err);
+    }
+  }
+
+  function renderResults(result) {
+    // Urgency badge
+    const badge = document.getElementById('urgencyBadge');
+    badge.textContent = result.urgency === 'high' ? '🔴 High Urgency' :
+                        result.urgency === 'medium' ? '🟡 Moderate Urgency' : '🟢 Low Urgency';
+    badge.className = 'urgency-badge urgency-' + (result.urgency === 'high' ? 'high' : result.urgency === 'medium' ? 'medium' : 'low');
+
+    // Overview
+    document.getElementById('overviewText').textContent = result.overview;
+
+    // Conditions
+    const condList = document.getElementById('conditionList');
+    condList.innerHTML = '';
+    (result.conditions || []).forEach((c, i) => {
+      const prob = c.probability?.toLowerCase() || 'low';
+      const probClass = prob === 'high' ? 'high-prob' : prob === 'medium' ? 'med-prob' : 'low-prob';
+      const probPct = prob === 'high' ? 80 : prob === 'medium' ? 50 : 25;
+      const color = prob === 'high' ? 'var(--primary)' : prob === 'medium' ? 'var(--yellow)' : 'var(--border)';
+      condList.innerHTML += `
+        <div class="condition-item ${probClass}">
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="condition-name">${c.name}</span>
+              <span class="condition-prob">${c.probability} likelihood</span>
+            </div>
+            <div class="prob-bar"><div class="prob-fill" style="width:${probPct}%;background:${color};"></div></div>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">${c.description || ''}</p>
+          </div>
+        </div>`;
+    });
+
+    // Advice
+    const advList = document.getElementById('adviceList');
+    advList.innerHTML = '';
+    (result.advice || []).forEach(a => {
+      advList.innerHTML += `<div class="advice-item"><i class="fas fa-check-circle"></i><span>${a}</span></div>`;
+    });
+
+    // Specialists
+    const specList = document.getElementById('specialistList');
+    specList.innerHTML = '';
+    (result.specialists || []).forEach(s => {
+      specList.innerHTML += `<div class="specialist-chip"><i class="fas fa-user-md"></i>${s}</div>`;
+    });
+
+    // Emergency
+    const emergencySection = document.getElementById('emergencySection');
+    if (result.emergency && result.urgency === 'high') {
+      document.getElementById('emergencyText').innerHTML = `<strong>⚠️ Seek Medical Attention Now:</strong> ${result.emergency}`;
+      emergencySection.style.display = 'block';
+    } else {
+      emergencySection.style.display = 'none';
+    }
+
+    // Show results
+    document.getElementById('loadingCard').classList.remove('active');
+    document.getElementById('resultsCard').classList.add('active');
+  }
+
+  function resetForm() {
+    document.getElementById('resultsCard').classList.remove('active');
+    document.getElementById('formCard').style.display = 'block';
+    document.getElementById('symptomsText').value = '';
+    document.getElementById('ageInput').value = '';
+    document.getElementById('genderInput').value = '';
+    document.getElementById('durationInput').value = '';
+    document.getElementById('existingConditions').value = '';
+    selectedTags = [];
+    selectedSeverity = '';
+    document.querySelectorAll('.symptom-tag').forEach(t => t.classList.remove('selected'));
+    document.querySelectorAll('.severity-btn').forEach(b => b.classList.remove('active'));
+    hideError();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
